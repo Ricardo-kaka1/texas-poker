@@ -1,0 +1,15 @@
+{
+  "name": "ricardo-poker-online",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "dev": "node local-dev.mjs",
+    "test:live": "node live-test.mjs http://127.0.0.1:8787 6000 && node training-live-test.mjs http://127.0.0.1:8787 4 && node social-live-test.mjs http://127.0.0.1:8787",
+    "test": "node --test --test-isolation=none engine.test.mjs worker.test.mjs motion.test.mjs coach.test.mjs history.test.mjs social-ui.test.mjs table-controls.test.mjs"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "6.2.5",
+    "wrangler": "4.156.0"
+  }
+}

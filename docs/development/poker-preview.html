@@ -1,0 +1,1626 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GTO 四人德州扑克</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="GTO 四人德州扑克" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;GTO 四人德州扑克&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 14px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 10px);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--font-weight-medium, 500);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead th {
+  padding-block: 8px;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 6px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget &gt; :not(.card, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn,
+.nav-link {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover,
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, var(--font-size-normal));
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+
+  .form-range::-webkit-slider-runnable-track {
+    height: 44px;
+  }
+
+  .form-range::-moz-range-track {
+    height: 44px;
+  }
+
+  .form-range::-webkit-slider-thumb {
+    margin-top: 12px;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;gto-four-player-holdem&quot;&gt;
+  &lt;style&gt;
+    #gto-four-player-holdem { color:var(--foreground); font-family:inherit; }
+    #gto-four-player-holdem .head, #gto-four-player-holdem .seat-head, #gto-four-player-holdem .board-head, #gto-four-player-holdem .actions, #gto-four-player-holdem .presets { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    #gto-four-player-holdem .head, #gto-four-player-holdem .board-head { justify-content:space-between; }
+    #gto-four-player-holdem .head { margin-bottom:12px; }
+    #gto-four-player-holdem h2, #gto-four-player-holdem p { margin:0; }
+    #gto-four-player-holdem .felt { background:color-mix(in srgb, var(--green) 20%, var(--background)); border:1px solid color-mix(in srgb, var(--green) 45%, var(--border)); border-radius:28px; padding:18px; }
+    #gto-four-player-holdem .ai-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    #gto-four-player-holdem .seat { min-width:0; }
+    #gto-four-player-holdem .seat-head { justify-content:space-between; }
+    #gto-four-player-holdem .seat-name { font-weight:500; }
+    #gto-four-player-holdem .seat-state { min-height:20px; margin-top:4px; }
+    #gto-four-player-holdem .cards { display:flex; align-items:center; gap:6px; min-height:58px; margin-top:7px; }
+    #gto-four-player-holdem .playing-card { width:40px; height:54px; display:grid; place-items:center; background:var(--card); color:var(--card-foreground); border:1px solid var(--border); border-radius:7px; box-shadow:0 2px 5px color-mix(in srgb, var(--foreground) 12%, transparent); font-weight:500; }
+    #gto-four-player-holdem .playing-card.red { color:var(--red); }
+    #gto-four-player-holdem .playing-card.back { background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--primary) 78%,var(--card)) 0 5px,var(--card) 5px 10px); color:transparent; }
+    #gto-four-player-holdem .playing-card.empty { background:transparent; box-shadow:none; border-style:dashed; }
+    #gto-four-player-holdem .board-zone { margin:16px 0; padding:14px 0; border-top:1px solid color-mix(in srgb,var(--foreground) 18%,transparent); border-bottom:1px solid color-mix(in srgb,var(--foreground) 18%,transparent); }
+    #gto-four-player-holdem .board-cards { justify-content:center; min-height:64px; }
+    #gto-four-player-holdem .hero { display:grid; grid-template-columns:minmax(140px,.8fr) minmax(180px,1.2fr); gap:14px; align-items:center; }
+    #gto-four-player-holdem .status { min-height:26px; margin:12px 0 9px; font-weight:500; }
+    #gto-four-player-holdem .actions { align-items:flex-end; }
+    #gto-four-player-holdem .bet-field { min-width:145px; flex:1; }
+    #gto-four-player-holdem .bet-field label { display:block; margin-bottom:5px; }
+    #gto-four-player-holdem .presets { margin-top:8px; }
+    #gto-four-player-holdem .log { margin-top:12px; padding-top:9px; border-top:1px solid var(--border); max-height:126px; overflow:auto; }
+    #gto-four-player-holdem .log div { margin:3px 0; }
+    #gto-four-player-holdem .note { margin-top:9px; }
+    #gto-four-player-holdem .out { opacity:.52; }
+    @media (max-width:700px) {
+      #gto-four-player-holdem .ai-grid { grid-template-columns:1fr; }
+      #gto-four-player-holdem .ai-grid .seat { display:grid; grid-template-columns:1fr auto; align-items:center; }
+      #gto-four-player-holdem .ai-grid .cards { margin:0; }
+    }
+    @media (max-width:460px) {
+      #gto-four-player-holdem .felt { padding:12px; border-radius:20px; }
+      #gto-four-player-holdem .hero { grid-template-columns:1fr; gap:4px; }
+      #gto-four-player-holdem .playing-card { width:38px; height:52px; }
+      #gto-four-player-holdem .actions &gt; button { flex:1; }
+    }
+  &lt;/style&gt;
+
+  &lt;div class=&quot;head&quot;&gt;
+    &lt;div&gt;
+      &lt;h2&gt;四人 GTO 混合桌&lt;/h2&gt;
+      &lt;p class=&quot;text-small text-muted&quot;&gt;10 / 20 · 三种 AI 画像&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;btn btn-ghost&quot; id=&quot;g4-reset&quot; type=&quot;button&quot;&gt;重置牌桌&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;felt&quot;&gt;
+    &lt;div class=&quot;ai-grid&quot; id=&quot;g4-ai-grid&quot;&gt;&lt;/div&gt;
+
+    &lt;div class=&quot;board-zone&quot;&gt;
+      &lt;div class=&quot;board-head&quot;&gt;
+        &lt;span class=&quot;text-muted&quot;&gt;公共牌 · &lt;span id=&quot;g4-street&quot;&gt;翻牌前&lt;/span&gt;&lt;/span&gt;
+        &lt;strong&gt;底池 &lt;span id=&quot;g4-pot&quot; class=&quot;tabular-nums&quot;&gt;0&lt;/span&gt;&lt;/strong&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;cards board-cards&quot; id=&quot;g4-board&quot; aria-label=&quot;公共牌&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;hero&quot; id=&quot;g4-hero&quot;&gt;
+      &lt;div&gt;
+        &lt;div class=&quot;seat-head&quot;&gt;&lt;span class=&quot;seat-name&quot;&gt;你 &lt;span id=&quot;g4-hero-pos&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span&gt;筹码 &lt;span id=&quot;g4-hero-stack&quot; class=&quot;tabular-nums&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;seat-state text-small text-muted&quot; id=&quot;g4-hero-state&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;cards&quot; id=&quot;g4-hero-cards&quot; aria-label=&quot;你的底牌&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;status&quot; id=&quot;g4-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;actions&quot; id=&quot;g4-actions&quot;&gt;
+    &lt;button class=&quot;btn&quot; id=&quot;g4-fold&quot; type=&quot;button&quot;&gt;弃牌&lt;/button&gt;
+    &lt;button class=&quot;btn&quot; id=&quot;g4-call&quot; type=&quot;button&quot;&gt;过牌&lt;/button&gt;
+    &lt;div class=&quot;bet-field&quot;&gt;
+      &lt;label class=&quot;form-label&quot; for=&quot;g4-bet&quot;&gt;下注至&lt;/label&gt;
+      &lt;input class=&quot;form-control&quot; id=&quot;g4-bet&quot; type=&quot;number&quot; min=&quot;20&quot; step=&quot;10&quot; value=&quot;40&quot;&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;btn btn-primary&quot; id=&quot;g4-raise&quot; type=&quot;button&quot;&gt;下注 / 加注&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;presets&quot; id=&quot;g4-presets&quot;&gt;
+    &lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot; data-size=&quot;third&quot;&gt;⅓ 底池&lt;/button&gt;
+    &lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot; data-size=&quot;twothirds&quot;&gt;⅔ 底池&lt;/button&gt;
+    &lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot; data-size=&quot;pot&quot;&gt;满池&lt;/button&gt;
+    &lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot; data-size=&quot;allin&quot;&gt;全下&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;log text-small text-muted&quot; id=&quot;g4-log&quot; aria-label=&quot;牌局记录&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;note text-small text-muted&quot;&gt;AI 使用权益、底池赔率、位置与随机混合频率决策，不读取任何对手底牌。它是 GTO 启发式策略，不是完整求解器。&lt;/div&gt;
+
+  &lt;script&gt;
+  (() =&gt; {
+    const root=document.getElementById(&#x27;gto-four-player-holdem&#x27;);
+    const $=s=&gt;root.querySelector(s);
+    const suits=[&#x27;♠&#x27;,&#x27;♥&#x27;,&#x27;♦&#x27;,&#x27;♣&#x27;], ranks=[&#x27;2&#x27;,&#x27;3&#x27;,&#x27;4&#x27;,&#x27;5&#x27;,&#x27;6&#x27;,&#x27;7&#x27;,&#x27;8&#x27;,&#x27;9&#x27;,&#x27;10&#x27;,&#x27;J&#x27;,&#x27;Q&#x27;,&#x27;K&#x27;,&#x27;A&#x27;];
+    const rankVal=r=&gt;ranks.indexOf(r)+2;
+    const profiles=[
+      {name:&#x27;你&#x27;,style:&#x27;玩家&#x27;},
+      {name:&#x27;Atlas&#x27;,style:&#x27;平衡 GTO&#x27;,foldAdj:0,agg:.54,bluff:.11,size:[.34,.66,.75]},
+      {name:&#x27;Blaze&#x27;,style:&#x27;松凶 LAG&#x27;,foldAdj:-.055,agg:.72,bluff:.21,size:[.66,.75,1]},
+      {name:&#x27;Stone&#x27;,style:&#x27;紧凶 TAG&#x27;,foldAdj:.045,agg:.46,bluff:.045,size:[.34,.55,.72]}
+    ];
+    let players=[], deck=[], board=[], pot=0, dealer=-1, sb=-1, bb=-1, actor=-1, street=0, handNo=0;
+    let currentBet=0, minRaise=20, handOver=true, reveal=false, logs=[];
+
+    function ri(max){ const lim=Math.floor(0x100000000/max)*max,a=new Uint32Array(1);let x;do{crypto.getRandomValues(a);x=a[0];}while(x&gt;=lim);return x%max; }
+    function rand(){ return ri(1000000)/1000000; }
+    function makeDeck(){ const d=[];for(const s of suits)for(const r of ranks)d.push({r,s});for(let i=d.length-1;i;i--){const j=ri(i+1);[d[i],d[j]]=[d[j],d[i]];}return d; }
+    function ct(c){return c.r+c.s;}
+    function activeSeats(){return players.filter(p=&gt;p.stack&gt;0).map(p=&gt;p.i);}
+    function liveSeats(){return players.filter(p=&gt;p.inHand).map(p=&gt;p.i);}
+    function canAct(i){const p=players[i];return p.inHand&amp;&amp;p.stack&gt;0;}
+    function nextFrom(i,predicate){for(let n=1;n&lt;=players.length;n++){const j=(i+n)%players.length;if(predicate(j))return j;}return -1;}
+    function posLabel(i){if(i===dealer)return &#x27;· BTN&#x27;;if(i===sb)return &#x27;· SB&#x27;;if(i===bb)return &#x27;· BB&#x27;;return &#x27;&#x27;;}
+    function sn(){return [&#x27;翻牌前&#x27;,&#x27;翻牌&#x27;,&#x27;转牌&#x27;,&#x27;河牌&#x27;][street];}
+    function addLog(t){logs.push(t);if(logs.length&gt;14)logs.shift();}
+    function cardEl(c,hidden=false,empty=false){const el=document.createElement(&#x27;span&#x27;);el.className=&#x27;playing-card&#x27;+(hidden?&#x27; back&#x27;:empty?&#x27; empty&#x27;:((c.s===&#x27;♥&#x27;||c.s===&#x27;♦&#x27;)?&#x27; red&#x27;:&#x27;&#x27;));el.textContent=hidden?&#x27;●&#x27;:empty?&#x27;&#x27;:ct(c);return el;}
+    function renderCards(el,cards,hidden=false,total=cards.length){const nodes=[];for(let i=0;i&lt;total;i++)nodes.push(i&lt;cards.length?cardEl(cards[i],hidden):cardEl(null,false,true));el.replaceChildren(...nodes);}
+    function seatMarkup(p){return `&lt;div class=&quot;card seat&quot; id=&quot;g4-seat-${p.i}&quot;&gt;&lt;div class=&quot;seat-head&quot;&gt;&lt;span class=&quot;seat-name&quot;&gt;${p.name} &lt;span id=&quot;g4-pos-${p.i}&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;tabular-nums&quot; id=&quot;g4-stack-${p.i}&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;text-small text-muted&quot;&gt;${p.style}&lt;/div&gt;&lt;div class=&quot;seat-state text-small&quot; id=&quot;g4-state-${p.i}&quot;&gt;&lt;/div&gt;&lt;div class=&quot;cards&quot; id=&quot;g4-cards-${p.i}&quot; aria-label=&quot;${p.name} 底牌&quot;&gt;&lt;/div&gt;&lt;/div&gt;`;}
+    function initPlayers(){players=profiles.map((q,i)=&gt;({...q,i,stack:1000,hole:[],inHand:false,committed:0,total:0,acted:false,last:&#x27;等待&#x27;}));$(&#x27;#g4-ai-grid&#x27;).innerHTML=players.slice(1).map(seatMarkup).join(&#x27;&#x27;);}
+    function render(){
+      $(&#x27;#g4-pot&#x27;).textContent=pot;$(&#x27;#g4-street&#x27;).textContent=sn();$(&#x27;#g4-hero-stack&#x27;).textContent=players[0].stack;$(&#x27;#g4-hero-pos&#x27;).textContent=posLabel(0);
+      $(&#x27;#g4-hero-state&#x27;).textContent=players[0].last;renderCards($(&#x27;#g4-hero-cards&#x27;),players[0].hole,false,2);
+      for(const p of players.slice(1)){
+        $(&#x27;#g4-stack-&#x27;+p.i).textContent=p.stack;$(&#x27;#g4-pos-&#x27;+p.i).textContent=posLabel(p.i);$(&#x27;#g4-state-&#x27;+p.i).textContent=p.last;
+        $(&#x27;#g4-seat-&#x27;+p.i).classList.toggle(&#x27;out&#x27;,handOver?p.stack===0:!p.inHand);renderCards($(&#x27;#g4-cards-&#x27;+p.i),p.hole,!reveal||!p.inHand,2);
+      }
+      renderCards($(&#x27;#g4-board&#x27;),board,false,5);$(&#x27;#g4-log&#x27;).innerHTML=logs.slice().reverse().map(x=&gt;&#x27;&lt;div&gt;&#x27;+x+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);
+      const toCall=Math.max(0,currentBet-players[0].committed),disabled=handOver||actor!==0,max=players[0].committed+players[0].stack;
+      $(&#x27;#g4-call&#x27;).textContent=toCall?`跟注 ${Math.min(toCall,players[0].stack)}`:&#x27;过牌&#x27;;
+      for(const el of root.querySelectorAll(&#x27;#g4-actions button,#g4-actions input,#g4-presets button&#x27;))el.disabled=disabled;
+      $(&#x27;#g4-fold&#x27;).disabled=disabled||toCall===0;$(&#x27;#g4-bet&#x27;).max=max;
+      const floor=Math.min(max,currentBet?currentBet+minRaise:20);$(&#x27;#g4-bet&#x27;).min=floor;
+      if(!disabled){const v=Math.min(max,Math.max(floor,currentBet+Math.max(minRaise,round10(pot*.55))));$(&#x27;#g4-bet&#x27;).value=v;}
+    }
+    function round10(v){return Math.max(10,Math.round(v/10)*10);}
+    function put(i,amt){const p=players[i],a=Math.max(0,Math.min(amt,p.stack));p.stack-=a;p.committed+=a;p.total+=a;pot+=a;return a;}
+    function startHand(){
+      if(activeSeats().length&lt;2){$(&#x27;#g4-status&#x27;).textContent=&#x27;只剩一名玩家有筹码，请重置牌桌。&#x27;;handOver=true;render();return;}
+      handNo++;dealer=nextFrom(dealer,i=&gt;players[i].stack&gt;0);sb=nextFrom(dealer,i=&gt;players[i].stack&gt;0);bb=nextFrom(sb,i=&gt;players[i].stack&gt;0);
+      deck=makeDeck();board=[];pot=0;street=0;currentBet=0;minRaise=20;handOver=false;reveal=false;
+      for(const p of players){p.hole=[];p.committed=0;p.total=0;p.acted=false;p.inHand=p.stack&gt;0;p.last=p.inHand?&#x27;等待&#x27;:&#x27;出局&#x27;;}
+      for(let k=0;k&lt;2;k++)for(let n=1;n&lt;=players.length;n++){const i=(dealer+n)%players.length;if(players[i].inHand)players[i].hole.push(deck.pop());}
+      put(sb,10);players[sb].last=&#x27;小盲 10&#x27;;put(bb,20);players[bb].last=&#x27;大盲 20&#x27;;currentBet=Math.max(players[sb].committed,players[bb].committed);
+      actor=nextFrom(bb,canAct);addLog(`第 ${handNo} 手 · ${players[dealer].name} 在庄位`);setStatus();render();flow();
+    }
+    function setStatus(){if(handOver)return;$(&#x27;#g4-status&#x27;).textContent=actor===0?&#x27;轮到你行动。&#x27;:`${players[actor].name} 正在行动…`;}
+    function roundDone(){
+      const able=players.filter(p=&gt;canAct(p.i));if(!able.length)return true;
+      return able.every(p=&gt;p.acted&amp;&amp;p.committed===currentBet);
+    }
+    function act(i,type,target){
+      if(handOver||actor!==i)return;const p=players[i],toCall=Math.max(0,currentBet-p.committed);
+      if(type===&#x27;fold&#x27;){p.inHand=false;p.acted=true;p.last=&#x27;弃牌&#x27;;addLog(`${p.name} 弃牌`);}
+      else if(type===&#x27;call&#x27;){
+        const paid=put(i,toCall);p.acted=true;p.last=toCall?(paid&lt;toCall?`全下 ${paid}`:`跟注 ${paid}`):&#x27;过牌&#x27;;addLog(`${p.name} ${p.last}`);
+      } else {
+        const max=p.committed+p.stack,old=currentBet;let t=Math.min(max,Math.max(target,old?old+minRaise:20));const paid=put(i,t-p.committed);
+        if(p.committed&lt;=old){p.acted=true;p.last=paid&lt;toCall?`全下 ${paid}`:`跟注 ${paid}`;addLog(`${p.name} ${p.last}`);}
+        else {const by=p.committed-old;if(by&gt;=minRaise)minRaise=by;currentBet=p.committed;for(const q of players)if(q.i!==i&amp;&amp;canAct(q.i))q.acted=false;p.acted=true;p.last=(p.stack===0?&#x27;全下至 &#x27;:&#x27;加注至 &#x27;)+p.committed;addLog(`${p.name} ${p.last}`);}
+      }
+      const live=liveSeats();if(live.length===1){awardFold(live[0]);return;}
+      if(roundDone()){nextStreet();return;}
+      actor=nextFrom(i,canAct);setStatus();render();flow();
+    }
+    function nextStreet(){
+      if(street===3){showdown();return;}
+      if(players.filter(p=&gt;canAct(p.i)).length&lt;2){while(board.length&lt;5)board.push(deck.pop());showdown();return;}
+      street++;if(street===1)board.push(deck.pop(),deck.pop(),deck.pop());else board.push(deck.pop());
+      for(const p of players){p.committed=0;p.acted=!canAct(p.i);}currentBet=0;minRaise=20;actor=nextFrom(dealer,canAct);
+      addLog(`${sn()} · ${board.map(ct).join(&#x27; &#x27;)}`);setStatus();render();flow();
+    }
+    function flow(){if(!handOver&amp;&amp;actor&gt;0)setTimeout(aiTurn,330);}
+
+    function combos(a,k){const o=[];function g(s,p){if(p.length===k){o.push(p.slice());return;}for(let i=s;i&lt;=a.length-(k-p.length);i++){p.push(a[i]);g(i+1,p);p.pop();}}g(0,[]);return o;}
+    function e5(cs){const vs=cs.map(c=&gt;rankVal(c.r)).sort((a,b)=&gt;b-a),cnt={};for(const v of vs)cnt[v]=(cnt[v]||0)+1;const gs=Object.entries(cnt).map(([v,n])=&gt;({v:+v,n})).sort((a,b)=&gt;b.n-a.n||b.v-a.v);const fl=cs.every(c=&gt;c.s===cs[0].s);let u=[...new Set(vs)];if(u.includes(14))u.push(1);let st=0;for(let i=0;i&lt;=u.length-5;i++)if(u[i]-u[i+4]===4)st=Math.max(st,u[i]);if(fl&amp;&amp;st)return[8,st];if(gs[0].n===4)return[7,gs[0].v,gs.find(g=&gt;g.n===1).v];if(gs[0].n===3&amp;&amp;gs[1].n===2)return[6,gs[0].v,gs[1].v];if(fl)return[5,...vs];if(st)return[4,st];if(gs[0].n===3)return[3,gs[0].v,...gs.filter(g=&gt;g.n===1).map(g=&gt;g.v).slice(0,2)];if(gs[0].n===2&amp;&amp;gs[1].n===2){const ps=[gs[0].v,gs[1].v].sort((a,b)=&gt;b-a);return[2,...ps,gs.find(g=&gt;g.n===1).v];}if(gs[0].n===2)return[1,gs[0].v,...gs.filter(g=&gt;g.n===1).map(g=&gt;g.v).slice(0,3)];return[0,...vs];}
+    function cmp(a,b){for(let i=0;i&lt;Math.max(a.length,b.length);i++){const d=(a[i]||0)-(b[i]||0);if(d)return Math.sign(d);}return 0;}
+    function best(cs){return combos(cs,5).map(e5).sort((a,b)=&gt;cmp(b,a))[0];}
+    const hn=[&#x27;高牌&#x27;,&#x27;一对&#x27;,&#x27;两对&#x27;,&#x27;三条&#x27;,&#x27;顺子&#x27;,&#x27;同花&#x27;,&#x27;葫芦&#x27;,&#x27;四条&#x27;,&#x27;同花顺&#x27;];
+    function unseen(hole,pub){const used=new Set([...hole,...pub].map(ct)),d=[];for(const s of suits)for(const r of ranks){const c={r,s};if(!used.has(ct(c)))d.push(c);}return d;}
+    function equity(hole,pub,opponents){
+      const base=unseen(hole,pub),need=5-pub.length,n=opponents&gt;=3?115:145;let score=0;
+      for(let z=0;z&lt;n;z++){
+        const pool=base.slice();for(let i=pool.length-1;i&gt;pool.length-(need+opponents*2+5)&amp;&amp;i&gt;0;i--){const j=ri(i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}
+        const opp=[];for(let q=0;q&lt;opponents;q++)opp.push([pool.pop(),pool.pop()]);const run=pub.concat(Array.from({length:need},()=&gt;pool.pop()));const hero=best(hole.concat(run));
+        let beaten=false,ties=0;for(const h of opp){const c=cmp(hero,best(h.concat(run)));if(c&lt;0){beaten=true;break;}if(c===0)ties++;}if(!beaten)score+=1/(ties+1);
+      }return score/n;
+    }
+    function aiTurn(){
+      if(handOver||actor&lt;=0)return;const p=players[actor],toCall=Math.max(0,currentBet-p.committed),callAmt=Math.min(toCall,p.stack),opp=liveSeats().length-1;
+      const eq=equity(p.hole,board,opp),odds=callAmt/(pot+callAmt||1),fieldTax=Math.max(0,opp-1)*.018;
+      const posAdj=street===0?(p.i===dealer?-.025:p.i===sb?.02:p.i===bb?.01:0):(p.i===dealer?-.015:0),threshold=odds+p.foldAdj+fieldTax+posAdj;
+      const spr=p.stack/Math.max(1,pot),valueGate=.53+Math.max(0,opp-1)*.045-(spr&lt;1?.05:0),canRaise=p.stack&gt;callAmt;
+      const mixed=rand(),strong=eq&gt;valueGate,bluff=!strong&amp;&amp;eq&gt;Math.max(.20,threshold-.06)&amp;&amp;rand()&lt;p.bluff;
+      if(toCall&amp;&amp;eq&lt;threshold&amp;&amp;mixed&gt;.055){act(p.i,&#x27;fold&#x27;);return;}
+      if(canRaise&amp;&amp;(strong||bluff)&amp;&amp;mixed&lt;p.agg){
+        const size=p.size[ri(p.size.length)],raiseBy=Math.max(minRaise,round10(pot*size)),target=Math.min(p.committed+p.stack,currentBet+raiseBy);act(p.i,&#x27;raise&#x27;,target);return;
+      }
+      if(toCall){act(p.i,&#x27;call&#x27;);return;}
+      if((strong&amp;&amp;mixed&lt;p.agg)||(rand()&lt;p.bluff*.42)){
+        const size=p.size[ri(p.size.length)],target=Math.min(p.stack,Math.max(20,round10(pot*size)));act(p.i,&#x27;raise&#x27;,target);return;
+      }
+      act(p.i,&#x27;call&#x27;);
+    }
+    function showdown(){
+      while(board.length&lt;5)board.push(deck.pop());reveal=true;const scores={};for(const i of liveSeats())scores[i]=best(players[i].hole.concat(board));
+      const levels=[...new Set(players.map(p=&gt;p.total).filter(x=&gt;x&gt;0))].sort((a,b)=&gt;a-b);let prev=0,payout=Array(players.length).fill(0);
+      for(const level of levels){const contributors=players.filter(p=&gt;p.total&gt;=level);const amount=(level-prev)*contributors.length;const eligible=contributors.filter(p=&gt;p.inHand);if(eligible.length){let top=eligible[0];for(const p of eligible.slice(1))if(cmp(scores[p.i],scores[top.i])&gt;0)top=p;const winners=eligible.filter(p=&gt;cmp(scores[p.i],scores[top.i])===0);const share=Math.floor(amount/winners.length),rem=amount-share*winners.length;winners.forEach((p,k)=&gt;payout[p.i]+=share+(k&lt;rem?1:0));}prev=level;}
+      payout.forEach((v,i)=&gt;players[i].stack+=v);const winners=payout.map((v,i)=&gt;({v,i})).filter(x=&gt;x.v&gt;0);pot=0;handOver=true;
+      addLog(&#x27;摊牌 · &#x27;+liveSeats().map(i=&gt;`${players[i].name} ${hn[scores[i][0]]}`).join(&#x27;，&#x27;));
+      $(&#x27;#g4-status&#x27;).innerHTML=winners.map(x=&gt;`${players[x.i].name} 赢得 ${x.v}`).join(&#x27;；&#x27;)+&#x27;。 &lt;button class=&quot;btn btn-primary&quot; id=&quot;g4-next&quot; type=&quot;button&quot;&gt;下一手&lt;/button&gt;&#x27;;
+      for(const p of players)p.last=p.inHand?`${hn[scores[p.i][0]]}${payout[p.i]?` · +${payout[p.i]}`:&#x27;&#x27;}`:&#x27;弃牌&#x27;;render();$(&#x27;#g4-next&#x27;).onclick=startHand;
+    }
+    function awardFold(i){const won=pot;players[i].stack+=won;pot=0;handOver=true;players[i].last=`赢得 ${won}`;$(&#x27;#g4-status&#x27;).innerHTML=`${players[i].name} 赢得 ${won}。 &lt;button class=&quot;btn btn-primary&quot; id=&quot;g4-next&quot; type=&quot;button&quot;&gt;下一手&lt;/button&gt;`;render();$(&#x27;#g4-next&#x27;).onclick=startHand;}
+
+    $(&#x27;#g4-fold&#x27;).onclick=()=&gt;act(0,&#x27;fold&#x27;);$(&#x27;#g4-call&#x27;).onclick=()=&gt;act(0,&#x27;call&#x27;);$(&#x27;#g4-raise&#x27;).onclick=()=&gt;act(0,&#x27;raise&#x27;,Number($(&#x27;#g4-bet&#x27;).value));
+    $(&#x27;#g4-presets&#x27;).onclick=e=&gt;{const b=e.target.closest(&#x27;button[data-size]&#x27;);if(!b)return;const p=players[0],max=p.committed+p.stack;if(b.dataset.size===&#x27;allin&#x27;){$(&#x27;#g4-bet&#x27;).value=max;return;}const f={third:.34,twothirds:.67,pot:1}[b.dataset.size],target=Math.min(max,currentBet+Math.max(minRaise,round10(pot*f)));$(&#x27;#g4-bet&#x27;).value=target;};
+    $(&#x27;#g4-reset&#x27;).onclick=()=&gt;{handNo=0;dealer=-1;logs=[];initPlayers();startHand();};
+    const modelContext=document.modelContext;
+    if(modelContext?.registerTool){
+      Promise.resolve(modelContext.registerTool({
+        name:&#x27;reset_poker_table&#x27;,
+        title:&#x27;重置德州牌桌&#x27;,
+        description:&#x27;重置四位玩家的筹码，重新洗牌并开始第一手牌。&#x27;,
+        inputSchema:{type:&#x27;object&#x27;,properties:{},additionalProperties:false},
+        annotations:{readOnlyHint:false,untrustedContentHint:false},
+        execute(){handNo=0;dealer=-1;logs=[];initPlayers();startHand();return{status:&#x27;started&#x27;,players:4,startingStack:1000,blinds:&#x27;10/20&#x27;};}
+      })).catch(()=&gt;{});
+    }
+    initPlayers();startHand();
+  })();
+  &lt;/script&gt;
+&lt;/div&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (target) =&gt;
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest(&quot;[data-tooltip]&quot;)
+      : null;
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    document.removeEventListener(&quot;pointerover&quot;, handlePointerOpen);
+    document.removeEventListener(&quot;pointerdown&quot;, handlePointer);
+    document.removeEventListener(&quot;pointercancel&quot;, handlePointer);
+    document.removeEventListener(&quot;click&quot;, handleTouchClick);
+    document.removeEventListener(&quot;pointerout&quot;, handleLeave);
+    document.removeEventListener(&quot;focusin&quot;, handleFocusIn);
+    document.removeEventListener(&quot;focusout&quot;, handleLeave);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown);
+    document.removeEventListener(&quot;contextmenu&quot;, handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener(&quot;pointerover&quot;, handlePointerOpen);
+  document.addEventListener(&quot;pointerdown&quot;, handlePointer);
+  document.addEventListener(&quot;pointercancel&quot;, handlePointer);
+  document.addEventListener(&quot;click&quot;, handleTouchClick);
+  document.addEventListener(&quot;pointerout&quot;, handleLeave);
+  document.addEventListener(&quot;focusin&quot;, handleFocusIn);
+  document.addEventListener(&quot;focusout&quot;, handleLeave);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown);
+  document.addEventListener(&quot;contextmenu&quot;, handleContextMenu);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  }, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</body>
+</html>

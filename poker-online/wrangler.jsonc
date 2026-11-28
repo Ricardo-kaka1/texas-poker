@@ -1,0 +1,12 @@
+{
+  "name": "ricardo-poker-online",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-09-11",
+  "compatibility_flags": ["nodejs_compat"],
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/table-motion.js", "**/training-ui.js", "**/history-store.js", "**/social-ui.js", "**/table-controls.js"], "fallthrough": true }],
+  "vars": { "COACH_FREE_VERIFIED": "false", "COACH_MODEL": "@cf/qwen/qwen3-30b-a3b-fp8" },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "PokerRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PokerRoom"] }],
+  "ratelimits": [{ "name": "ENTRY_LIMIT", "namespace_id": "9011", "simple": { "limit": 30, "period": 60 } }],
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 }
+}

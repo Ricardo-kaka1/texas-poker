@@ -1,0 +1,19 @@
+{
+  "preparedAt": "2026-11-08T13:20:55.019Z",
+  "worker": "ricardo-poker-online",
+  "published": false,
+  "hashes": {
+    "index.html": "b310b8e8e11090acd323a1991f9df4cfef1bc20f58499924d2a4881504a65936",
+    "worker.mjs": "74a7893ce9df781ca4b821acdd67bbdb6e942e72dd46c0e2176e939d21b043ee",
+    "engine.mjs": "62541a13ef9e53fb89f9c8ffc7abb791187425fc09de8bd803de73a7390d2935",
+    "coach.mjs": "9f822dc62c0f8326cc92e33c1310f64a798098a2a4d176936d2ce168954fc844",
+    "table-motion.js": "ad5a7820ae8d2d2f41fd51df32e4f99fc78e437233143d76f051dd2428950a0f",
+    "training-ui.js": "40a895e65f80df9fc9c2bf7773f43c4da6736ec679a2d46a584fb356147ac8c3",
+    "history-store.js": "6e8c91295e29374b517fb2beec3ac73a3e13234ce973dfebafc41ad2ed4dfa4d",
+    "social-ui.js": "d6d6383bee1325c80f8512ada78d6d4b49bb9aec864465310dc95f01cc98cf7c",
+    "table-controls.js": "b1d66dbffb759cb99742633ddf80ae3908f47fc290624363c5d446b4acfdceb7",
+    "wrangler.jsonc": "9759d880ba30fe08a7e6723c820672657aabe6500d9b59522163725e05635f50",
+    "package.json": "555731eb02c52cab8553490980ef998dbd7c4cc7824d40f99669b1b62aec021d",
+    "pnpm-lock.yaml": "05a06e710d0e43fd627887d747ab1663839ea5d4b83ebad8e8e2a766bd68082b"
+  }
+}

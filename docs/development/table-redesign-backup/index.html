@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>朋友局 · Ricardo Poker</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1716;--panel:#162321;--edge:#30433f;--muted:#a1b9b2;--gold:#ecd19a;--green:#96e4bb}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 15%,#234b3f,transparent 65%),var(--bg);color:#edf5ef;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}main{max-width:1050px;margin:auto;padding:30px 20px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.brand{letter-spacing:.18em;color:var(--gold);font-size:12px}h1{font-size:30px;margin:4px 0}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0}.muted,small{color:var(--muted)}a{color:var(--gold)}button,input{font:inherit;border-radius:10px;border:1px solid var(--edge);padding:10px 14px}button{background:#233a33;color:#f3f7f3;cursor:pointer;min-height:45px}button:hover:not(:disabled){background:#335345}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:var(--gold);color:#18261e;font-weight:700;border-color:var(--gold)}button.danger{color:#ffb8b1}input{background:#0e1d19;color:#fff;width:100%;min-width:0}input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.panel{border:1px solid var(--edge);border-radius:18px;background:var(--panel);padding:22px}.entry{max-width:560px;margin:40px auto}.entry h2{font-size:24px}.entry label{display:block;margin:16px 0 6px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row input{flex:1;min-width:140px}.entry .row{margin-top:16px}.divider{height:1px;background:var(--edge);margin:24px 0}.pill{padding:4px 10px;border:1px solid var(--edge);border-radius:999px;font-size:12px}.online{color:var(--green)}.roomhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}.roomcode{font:700 23px ui-monospace,monospace;letter-spacing:.08em}.invite{margin-top:10px;font-size:12px;color:var(--muted);width:100%}.felt{border:1px solid #557363;background:radial-gradient(ellipse,#245c47,#163c30);border-radius:28px;padding:22px;box-shadow:0 10px 40px #0003}.seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.seat{border:1px solid #68837155;border-radius:15px;background:#0c2319aa;padding:16px;min-height:140px}.seat.active{border-color:var(--gold);box-shadow:0 0 0 2px #ecd19a44}.seat.mine{background:#1a3d30}.seat.folded{opacity:.6}.seat .name{font-weight:700;overflow-wrap:anywhere}.seathead{display:flex;justify-content:space-between;gap:8px}.chips{font:600 23px ui-monospace,monospace}.seat small{font-size:12px}.badge{font-size:11px;background:#496451;border-radius:5px;padding:2px 5px;margin-left:5px}.cards{display:flex;justify-content:center;gap:7px;min-height:66px;margin:12px 0}.seat .cards{justify-content:flex-start;min-height:52px;margin:10px 0 0}.card{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;background:#fcf6e9;color:#1b3029;font:700 24px/1.1 Georgia,serif;width:49px;height:66px;border-radius:7px;border:2px solid transparent;box-shadow:0 2px 4px #0003}.card.red{color:#b83243}.card.back{background:repeating-linear-gradient(45deg,#224b5c,#224b5c 4px,#1d3c4b 4px,#1d3c4b 8px);border:2px solid #819da6;color:#bdd5df;font-size:18px}.card.highlight{outline:3px solid #ffcc6d;box-shadow:0 0 15px #ffcf7c66;transform:translateY(-3px)}.card span{font-size:19px}.seat .card{width:39px;height:52px;font-size:21px}.board{text-align:center;padding:20px 0}.pot{font:700 33px ui-monospace,monospace;color:var(--gold)}.made{color:var(--gold);min-height:25px}.actions{margin-top:18px}.turnline{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:14px}.actions .row{margin-top:10px}.actions input{max-width:180px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--edge);padding:9px 4px}td:last-child,th:last-child{text-align:right}.plus{color:var(--green)}.minus{color:#ffb8b1}.logs{font-size:13px;color:var(--muted);max-height:240px;overflow:auto}.logs p{border-bottom:1px solid #30433f77;padding-bottom:5px}.message{color:#ffe2a9;min-height:25px;overflow-wrap:anywhere}#error{position:sticky;top:8px;z-index:5;background:#4b3027;border:1px solid #ab7959;border-radius:10px;padding:10px 14px;margin-bottom:14px}#error:empty{display:none}[hidden]{display:none!important}.instructions{margin-top:15px;font-size:12px;color:var(--muted)}.empty{text-align:center;color:var(--muted);display:flex;flex-direction:column;justify-content:center}.remove{font-size:11px;min-height:28px;padding:3px 7px}.result{color:var(--gold);margin:8px 0;font-weight:600}
+@media(max-width:600px){main{padding:18px 12px 35px}h1{font-size:25px}header{align-items:flex-start}.panel{padding:16px}.felt{padding:12px;border-radius:20px}.seats{gap:8px}.seat{padding:11px;min-height:138px}.seathead{display:block}.chips{font-size:21px}.lower{grid-template-columns:1fr}.card{width:43px;height:60px}.row>button{flex-grow:1}.roomcode{font-size:19px}.roomhead{gap:10px}.actions input{max-width:none}.entry{margin:22px auto}}
+.seats{grid-template-columns:repeat(4,minmax(0,1fr))}.seathead{flex-wrap:wrap}.seat{min-width:0}.occupancy{font-size:13px;color:var(--green);margin-top:5px}
+@media(max-width:800px){.seats{grid-template-columns:repeat(2,minmax(0,1fr))}.seat{min-height:114px;padding:10px}.seat .cards{margin-top:6px}.seat .chips{font-size:20px}}
+select{font:inherit;border:1px solid var(--edge);border-radius:10px;padding:10px 14px;background:#0e1d19;color:#fff;width:100%;min-height:46px}select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.felt{position:relative;isolation:isolate}.card{position:relative;flex-shrink:0;transform-style:preserve-3d}.flip-cover{position:absolute;inset:-2px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#224b5c,#224b5c 4px,#1d3c4b 4px,#1d3c4b 8px);border:2px solid #819da6;color:#bdd5df;z-index:2}.flying-chip{position:absolute;z-index:6;pointer-events:none;border:3px dashed #ffe5a8;border-radius:20px;padding:3px 10px;min-width:38px;background:#80622d;color:#fff5dc;font:700 12px/1.5 ui-monospace,monospace;box-shadow:0 3px 12px #0006;white-space:nowrap}.bet-marker{display:block;min-height:23px;margin-top:7px;color:var(--gold);font:600 12px/23px ui-monospace,monospace}.deck{display:inline-flex;align-items:center;justify-content:center;width:25px;height:34px;border-radius:4px;background:repeating-linear-gradient(45deg,#224b5c,#224b5c 3px,#1d3c4b 3px,#1d3c4b 6px);border:1px solid #819da6;color:#c7dce4;box-shadow:3px 2px 0 #13352b;margin-right:10px;vertical-align:middle}.buyin-note{font-size:12px;color:var(--muted);margin-top:5px}.topup-panel{border-top:1px solid var(--edge);margin-top:16px;padding-top:18px}.topup-summary{display:flex;flex-wrap:wrap;gap:12px 28px;margin:12px 0;color:var(--muted);font-size:13px}.topup-summary strong{color:var(--gold);font:600 20px ui-monospace,monospace;margin-left:6px}.topup-amount-row input{flex:0 1 150px;width:150px}.topup-amount-row button{flex-grow:0}.seat .seat-action{font-size:13px;min-height:21px}.seat .remove{margin-top:6px}.seat .empty-content{text-align:center;color:var(--muted);padding:25px 0}.seat .empty-content small{display:block}.motion-enabled .seat{transition:opacity 300ms,border-color 300ms,background-color 300ms}.motion-enabled .card{transition:box-shadow 300ms,outline-color 300ms}.seat.winner{border-color:var(--gold)}.seat .badge[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.training-panel{margin-top:20px}.training-panel h3{color:var(--gold);margin:22px 0 8px}.training-panel p,.training-panel summary{overflow-wrap:anywhere}.training-panel .row{margin:12px 0}.review-facts{padding:12px;background:#0e1d19;border-radius:10px}.coach-text{white-space:pre-wrap}.history-entry{display:block;width:100%;text-align:left;margin-top:10px}.training-panel table{margin:16px 0}.training-panel details{margin:15px 0}.training-panel summary{cursor:pointer;color:var(--gold)}
+@media(min-width:801px){.seats{grid-template-columns:repeat(var(--seat-columns,4),minmax(0,1fr))}}
+.table-toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.table-toolbar button{font-size:13px}.table-toolbar [aria-pressed="true"]{border-color:var(--green);color:var(--green)}
+#training-notice:empty{display:none}.mobile-only,.mobile-context{display:none}
+.roomhead{align-items:center;gap:10px;margin-bottom:14px}.room-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.room-more{width:100%;border-top:1px solid var(--edge);padding-top:6px}.room-more summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:32px;line-height:32px}
+.room-more .room-buttons{margin-top:10px}.room-more .invite{margin-bottom:10px}
+.turnline{align-items:center;margin-bottom:10px}.turnline #timer{font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+.your-turn{border-color:var(--gold);box-shadow:0 0 0 1px #ecd19a55}.your-turn #turn-text{color:var(--gold)}
+#timer.urgent{color:#ffc2b6;background:#63352f;padding:2px 8px;border-radius:6px}
+.primary-actions{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.raise-row{display:grid;grid-template-columns:auto minmax(90px,1fr) minmax(120px,1fr);gap:8px;align-items:center;margin-top:8px}
+.raise-row label{font-size:13px}.raise-row input{width:100%;max-width:none;min-height:44px;font-size:16px}
+.bet-preview{font-size:13px;color:var(--gold);margin:6px 0;min-height:21px;overflow-wrap:anywhere}
+.bet-preview.invalid{color:#ffb8b1}.bet-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bet-presets button{padding:8px 4px;font-size:13px}.actions .instructions{margin-top:8px}
+.table-extra{padding:0}.table-extra>summary{padding:16px 20px;cursor:pointer;font-weight:700;min-height:48px}
+.extra-content{padding:0 20px 20px}.table-extra[open]>summary{color:var(--gold)}
+@media(max-width:800px){
+  main{padding:12px 10px 30px}body.has-room header{margin-bottom:8px;align-items:center}
+  body.has-room h1{font-size:22px;margin:0}body.has-room .brand{font-size:10px}body.has-room #subtitle{display:none}
+  .table-toolbar{gap:6px;margin-bottom:10px}.table-toolbar button{min-height:38px;padding:7px 9px;font-size:12px}
+  .roomhead{padding:10px 12px;gap:5px 10px}.roomcode{font-size:16px;letter-spacing:.04em}
+  .roomhead .muted{font-size:12px}.room-buttons button{min-height:40px;font-size:12px;padding:7px 10px}
+  .room-more summary{min-height:28px;line-height:28px;font-size:12px}.mobile-only{display:inline-block}
+  .felt{padding:9px;border-radius:18px}.board{padding:10px 0}.pot{font-size:26px}.board .cards{margin:8px 0}
+  .board .card{width:39px;height:52px;font-size:22px}.board .card span{font-size:16px}.board .made{font-size:12px;min-height:0}
+  .board .result{font-size:13px}.deck{width:18px;height:25px}.board #street{font-size:12px}
+  #game:not(.show-players) .seats{grid-template-columns:repeat(var(--seat-columns,4),minmax(0,1fr));gap:5px}
+  #game:not(.show-players) .seat{padding:7px 5px;min-height:0;border-radius:10px}
+  #game:not(.show-players) .seathead{display:block}
+  #game:not(.show-players) .seat .name{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #game:not(.show-players) .seat .chips{font-size:16px;line-height:1.3;display:block}
+  #game:not(.show-players) .seat small{display:none}
+  #game:not(.show-players) .seat .seat-action{font-size:10px;min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #game:not(.show-players) .seat .bet-marker{display:none}
+  #game:not(.show-players) .seat .badge{font-size:9px;margin-left:2px;padding:0 2px}
+  #game:not(.show-players) .seat .cards,#game:not(.show-players) .seat .remove,#game:not(.show-players) .seat .social-seat-button{display:none}
+  #game:not(.show-players) .seat .empty-content{font-size:11px;padding:14px 0}
+  #game:not(.show-players) .seat .empty-content small{display:none}
+  #game:not(.show-players):not(.in-hand) .seat .cards{display:flex;min-height:28px;gap:3px;margin-top:4px}
+  #game:not(.show-players):not(.in-hand) .seat .card{width:24px;height:30px;font-size:14px;border-radius:4px}
+  #game:not(.show-players):not(.in-hand) .seat .card span{font-size:10px}
+  #game:not(.show-players) .seat.mine{border-color:var(--green)}.seat.folded{opacity:.75}
+  .seat .remove,.seat .social-seat-button{min-height:40px}
+  #game.in-hand{padding-bottom:calc(var(--action-height,330px) + 16px)}
+  #game.in-hand>.actions{position:fixed;left:8px;right:8px;bottom:var(--keyboard-inset,0px);z-index:20;margin:0;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:#142820;
+    box-shadow:0 -8px 28px #0005;max-height:calc(var(--visible-height,100dvh) - 12px);overflow-y:auto;overscroll-behavior:contain}
+  .mobile-context{display:block;margin-bottom:8px}.mobile-boardline{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:5px}
+  .mobile-boardline .cards{justify-content:flex-start;min-height:0;margin:0;gap:4px}
+  .mobile-boardline .card{width:23px;height:29px;font-size:13px;border-radius:4px;box-shadow:none}
+  .mobile-boardline .card span{font-size:10px}.mobile-boardline #dock-street{margin-left:auto;white-space:nowrap}
+  .hand-context{display:flex;align-items:center;gap:10px}.hand-context .cards{margin:0;min-height:0;gap:5px}
+  .hand-context .card{width:31px;height:40px;font-size:18px;box-shadow:none}.hand-context .card span{font-size:13px}
+  .context-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1}
+  .context-stats span{display:block;font-size:10px;color:var(--muted)}.context-stats strong{display:block;font:600 17px ui-monospace,monospace;color:var(--gold)}
+  .actions{padding:12px;margin-top:12px}.turnline{font-size:14px;margin-bottom:7px}
+  .primary-actions button,.raise-row button{min-height:42px;padding:8px 10px}
+  .raise-row{grid-template-columns:auto minmax(75px,1fr) minmax(90px,1fr);gap:6px;margin-top:7px}
+  .raise-row label{font-size:12px}.raise-row input{padding:8px;min-height:42px}
+  .bet-preview{font-size:12px;min-height:19px;margin:5px 0}.bet-presets{gap:6px}
+  .bet-presets button{min-height:38px;padding:6px 2px;font-size:12px}
+  #game.in-hand>.actions>#hint{display:none}.lower{grid-template-columns:1fr;gap:10px;margin-top:12px}
+  #game.in-hand~#training-history{margin-bottom:var(--action-height,330px)}
+}
+@media(max-width:800px) and (max-height:540px){
+  #game.in-hand{padding-bottom:0}#game.in-hand>.actions{position:static;max-height:none;border-radius:18px;margin-top:12px}
+}
+</style></head><body><main>
+<header><div><div class="brand">RICARDO POKER</div><h1>朋友局 <span style="color:var(--gold)">♠</span></h1><div id="subtitle" class="muted">同一张牌桌，和朋友一起玩。</div></div><span id="connection" class="pill">未进入房间</span></header>
+<div id="error" role="alert"></div>
+<div class="table-toolbar"><button id="history-open">训练历史 / 收藏练习</button><button id="turn-sound" aria-pressed="false">声音提醒 · 关</button></div><p id="training-notice" role="status" class="message"></p>
+<section id="entry" class="panel entry"><h2 id="entry-title">今晚，谁来上桌？</h2><p id="entry-description" class="muted">创建一个房间，把邀请链接发给朋友。</p>
+<label for="room-mode">牌桌模式</label><select id="room-mode"><option value="friends">朋友联机</option><option value="training">单人训练 · 每手结束复盘</option></select>
+<div id="training-settings" hidden><label for="training-count">训练人数（含你）</label><select id="training-count"><option value="4">4 人</option><option value="5">5 人</option><option value="6" selected>6 人</option><option value="7">7 人</option><option value="8">8 人</option></select><p class="muted">只有你是真人。三种风格 AI 陪练，筹码连续累计。教学建议不是 GTO 求解结果。</p></div>
+<label for="nickname">你的昵称</label><input id="nickname" maxlength="16" placeholder="朋友们怎么称呼你" autocomplete="nickname">
+<label for="initial-buyin">创建房间 · 每人初始筹码</label><select id="initial-buyin"><option value="1000">1000</option><option value="2000">2000</option><option value="3000">3000</option><option value="4000">4000</option><option value="5000">5000</option><option value="6000">6000</option></select><p class="buyin-note">房主统一设置，真人和 AI 按相同额度带入。</p>
+<div class="row"><button id="create" class="primary">创建朋友房</button></div><div class="divider"></div>
+<label for="room-input">已有房间码</label><div class="row"><input id="room-input" maxlength="12" placeholder="12 位房间码" autocapitalize="characters" spellcheck="false"><button id="join">加入房间</button></div>
+<p class="instructions">2–8 人 · 10 / 20 盲注 · 初始筹码由房主设置<br>加入已有房间时使用该房间额度。断线后用同一浏览器打开邀请链接即可回来。</p></section>
+<section id="game" hidden>
+<div class="roomhead panel"><div><div class="muted"><span id="room-kind">朋友房</span> · <span id="hand-number">等待开局</span></div><div id="room-code" class="roomcode"></div></div><div class="room-buttons"><button id="copy">复制邀请链接</button><button id="player-layout" class="mobile-only" aria-expanded="false" aria-controls="felt">牌手详情</button><button id="reconnect" hidden>重新连接</button></div><details class="room-more" id="room-more"><summary>房间信息与邀请链接</summary><div id="occupancy" class="occupancy"></div><div id="room-buyin" class="buyin-note"></div><input id="invite" class="invite" readonly aria-label="邀请链接"><div class="room-buttons"><button id="leave" class="danger">离开房间</button></div></details></div>
+<div class="felt" id="felt"><div id="seats-top" class="seats"></div><div class="board"><div id="street" class="muted">等待朋友入座</div><div><span id="deck" class="deck" aria-hidden="true">♠</span><small>底池</small> <span id="pot" class="pot">0</span></div><div id="board" class="cards" aria-label="公共牌"></div><div id="made" class="made"></div><div id="result" class="result"></div></div><div id="seats-bottom" class="seats"></div></div>
+<div class="actions panel" id="actions"><div class="mobile-context" aria-label="当前牌局摘要"><div class="mobile-boardline"><span>公共牌</span><div id="dock-board" class="cards" aria-label="公共牌摘要"></div><span id="dock-street"></span></div><div class="hand-context"><div id="dock-hole" class="cards" aria-label="你的底牌"></div><div class="context-stats"><div><span>底池</span><strong id="dock-pot">0</strong></div><div><span>你的筹码</span><strong id="dock-stack">0</strong></div><div><span>需跟注</span><strong id="dock-call">—</strong></div></div></div></div><div class="turnline"><span id="turn-text" role="status" aria-live="polite">等待房主开牌</span><span id="timer" aria-live="off"></span></div>
+<div id="lobby-controls" class="row"><label><input type="checkbox" id="fill-ai" style="width:auto" checked> 空位补齐 AI</label><button id="start" class="primary">开始发牌</button><button id="rebuy" hidden>补码</button></div>
+<section id="topup-panel" class="topup-panel" hidden aria-labelledby="topup-title"><h2 id="topup-title">补充筹码</h2><p class="muted">每手结束后累计最多补 5000，按 100 递增。</p><label for="topup-amount">本次补码</label><div class="row topup-amount-row"><button id="topup-minus" aria-label="减少 100 筹码">−100</button><input id="topup-amount" type="number" inputmode="numeric" step="100" min="100" max="5000" value="1000"><button id="topup-plus" aria-label="增加 100 筹码">+100</button></div><div class="row"><button data-topup="100">100</button><button data-topup="500">500</button><button data-topup="1000">1000</button><button data-topup="5000">5000</button></div><div class="topup-summary"><span>补后筹码<strong id="topup-after">—</strong></span><span>本轮剩余额度<strong id="topup-remaining">5000</strong></span></div><p id="topup-feedback" class="message" role="status"></p><div class="row"><button id="topup-confirm" class="primary">确认补码</button><button id="topup-close">收起</button></div></section>
+<div id="bet-controls" hidden><div class="primary-actions"><button id="fold" class="danger">弃牌</button><button id="call" class="primary">过牌</button></div><div class="raise-row"><label for="amount">加注至</label><input id="amount" type="number" inputmode="numeric" step="1" aria-describedby="bet-preview"><button id="raise">确认加注</button></div><p id="bet-preview" class="bet-preview" role="status"></p><div class="bet-presets"><button data-pot="0.3333333333333333">⅓ 底池</button><button data-pot="0.5">½ 底池</button><button data-pot="1">满池</button><button id="allin">全下</button></div></div>
+<p id="hint" class="instructions"></p></div>
+<div class="lower"><details class="panel table-extra"><summary>本房间累计战绩</summary><div class="extra-content"><p class="muted" style="font-size:12px">多手累计 · 补充筹码不计入盈利</p><table><thead><tr><th>牌手</th><th>手数</th><th>盈亏</th></tr></thead><tbody id="ranking"></tbody></table></div></details><details class="panel table-extra"><summary>牌局记录</summary><div class="extra-content"><div id="logs" class="logs" aria-live="off"></div></div></details></div>
+<p class="instructions">每次行动限时 30 秒，超时自动过牌或弃牌。短暂掉线保留座位，重新连接即可继续。房间连续 7 天无人工操作后过期。AI 为三种风格的启发式策略，仅使用自身底牌和公共信息。</p>
+</section><section id="training-review" class="panel training-panel" hidden aria-label="训练复盘"></section><section id="training-history" class="panel training-panel" hidden aria-label="训练历史"></section><p class="instructions" style="text-align:center">只使用娱乐筹码 · 邀请链接请分享给一起玩的朋友 · <a href="https://ricardo-gto-poker.pages.dev/">原单机版</a></p>
+</main><script type="module">
+import {createTableMotion} from '/table-motion.js';
+import {createTrainingUI} from '/training-ui.js';
+import {createSocialUI} from '/social-ui.js';
+import {betPreview,potRaiseTotal,createTurnReminder} from '/table-controls.js';
+const $=id=>document.getElementById(id), suit=['♣','♦','♥','♠'], STREETS={lobby:'等待朋友入座',preflop:'翻牌前',flop:'翻牌',turn:'转牌',river:'河牌',runout:'全下 · 发出剩余公共牌',done:'本手结束'};
+let state=null,ws=null,session=null,retry=null,retryCount=0,stop=false,busy=false,offset=0,actionKey='',heartbeat=null,suppressMotion=true,topupPending=null;
+const seatNodes=new Map();
+const motion=createTableMotion({root:$('felt'),board:$('board'),pot:$('pot'),deck:$('deck'),getSeat:i=>seatNodes.get(i)});
+const training=createTrainingUI({getSession:()=>session,getState:()=>state});
+const social=createSocialUI({getState:()=>state,getSocket:()=>ws,getSeat:i=>seatNodes.get(i),root:$('felt')});
+const reminder=createTurnReminder({button:$('turn-sound'),report:err});
+if(!matchMedia('(max-width:800px)').matches)document.querySelectorAll('.table-extra').forEach(el=>el.open=true);
+const actionResize=new ResizeObserver(()=>{$('game').style.setProperty('--action-height',$('actions').getBoundingClientRect().height+'px');});actionResize.observe($('actions'));
+function fitViewport(){const v=window.visualViewport;document.documentElement.style.setProperty('--keyboard-inset',v?Math.max(0,innerHeight-v.height-v.offsetTop)+'px':'0px');document.documentElement.style.setProperty('--visible-height',(v?.height||innerHeight)+'px');}
+window.visualViewport?.addEventListener('resize',fitViewport);window.visualViewport?.addEventListener('scroll',fitViewport);window.addEventListener('resize',fitViewport);fitViewport();
+$('player-layout').onclick=()=>{const expanded=$('game').classList.toggle('show-players');$('player-layout').setAttribute('aria-expanded',String(expanded));$('player-layout').textContent=expanded?'收起详情':'牌手详情';motion.cancel();};
+$('room-mode').onchange=()=>{const train=$('room-mode').value==='training';$('training-settings').hidden=!train;$('create').textContent=train?'创建训练桌':'创建朋友房';$('entry-title').textContent=train?'每一手，都有所进步':'今晚，谁来上桌？';$('entry-description').textContent=train?'打完一手，再逐步回看自己的选择。':'创建一个房间，把邀请链接发给朋友。';};
+function err(message){$('error').textContent=message||'';}
+function getSaved(code){try{return JSON.parse(localStorage.getItem('poker-online:'+code)||'null');}catch{return null;}}
+function save(code,data){localStorage.setItem('poker-online:'+code,JSON.stringify(data));localStorage.setItem('poker-online-nickname',data.name);}
+function hex(n){return Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('');}
+function connection(text,ready=false){$('connection').textContent=text;$('connection').className='pill'+(ready?' online':'');}
+async function enter(create=false,resume=false){
+ if(busy)return;busy=true;err('');$('create').disabled=$('join').disabled=true;
+ let code=create?hex(6).toUpperCase():$('room-input').value.trim().toUpperCase();
+ try{
+  if(!/^[A-F0-9]{12}$/.test(code))throw Error('请输入邀请里的 12 位房间码');
+  const name=$('nickname').value.trim(),saved=getSaved(code);if(!name&&!saved)throw Error('先给自己取个昵称');
+  session=saved||{token:hex(32),name};save(code,session);session.code=code;
+  const response=await fetch(create?'/api/create':'/api/rooms/'+code+'/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:session.name,token:session.token,code,...(create?{initialBuyIn:Number($('initial-buyin').value),mode:$('room-mode').value,playerCount:Number($('training-count').value)}:{})})});
+  const data=await response.json();if(!response.ok)throw Error(data.error||'加入失败');
+  session.id=data.id;save(code,session);history.replaceState(null,'','/room/'+code);
+  $('entry').hidden=true;$('game').hidden=false;$('room-code').textContent=code;$('invite').value=location.origin+'/room/'+code;
+  stop=false;retryCount=0;connect();
+ }catch(e){err(e.message);if(resume)$('entry').hidden=false;connection('尚未连接');}
+ finally{busy=false;$('create').disabled=$('join').disabled=false;}
+}
+function connect(){
+ social.connection(false);
+ suppressMotion=true;motion.cancel();disableActions();
+ clearTimeout(retry);clearInterval(heartbeat);if(stop||!session)return;
+ if(ws){ws.onclose=null;ws.close();}connection('连接中…');$('reconnect').hidden=true;
+ const socket=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/rooms/'+session.code+'/socket');ws=socket;
+ socket.onopen=()=>{socket.send(JSON.stringify({type:'auth',token:session.token}));heartbeat=setInterval(()=>{if(socket.readyState===1)socket.send(JSON.stringify({type:'ping'}));},25000);};
+ socket.onmessage=e=>{let msg;try{msg=JSON.parse(e.data);}catch{return;}
+  if(social.receive(msg))return;
+  if(msg.type==='state'){
+   if(state?.code===msg.code&&msg.version<state.version)return;
+   const before=state,animate=!suppressMotion&&!document.hidden;
+   if(!before||before.version!==msg.version||suppressMotion)motion.cancel();
+   state=msg;offset=msg.now-Date.now();busy=false;retryCount=0;connection('已连接',true);
+   $('game').classList.toggle('motion-enabled',animate);render();motion.run(before,msg,animate);suppressMotion=false;
+   if(before&&before.hand!==msg.hand&&msg.host===session.id&&!document.hidden&&matchMedia('(max-width:800px)').matches)
+    requestAnimationFrame(()=>document.querySelector('header').scrollIntoView({block:'start',behavior:'instant'}));
+   training.update(msg);social.connection(true);social.update(msg);reminder.update(msg,{silent:!animate,hidden:document.hidden,now:Date.now()+offset});
+   if(topupPending&&msg.version>topupPending.version){const remaining=msg.topup?.remaining;const accepted=remaining===topupPending.remaining-topupPending.amount;const sameHand=msg.hand===topupPending.hand;$('topup-feedback').textContent=accepted&&sameHand?'已补充 '+topupPending.amount+' 筹码。':'牌桌已更新，请确认当前筹码和剩余额度。';topupPending=null;}
+  }
+  else if(msg.type==='error'){busy=false;topupPending=null;err(msg.error);render();}
+  else if(msg.type==='fatal'||msg.type==='replaced'){stop=true;social.connection(false);err(msg.error);connection('连接已停止');$('reconnect').hidden=false;disableActions();}
+  else if(msg.type==='left'){stop=true;clearInterval(heartbeat);localStorage.removeItem('poker-online:'+session.code);location.assign('/');}
+ };
+ socket.onclose=()=>{if(ws!==socket)return;social.connection(false);clearInterval(heartbeat);motion.cancel();suppressMotion=true;busy=false;connection(stop?'已断开':'连接中断 · 正在重连');disableActions();$('reconnect').hidden=false;if(!stop)retry=setTimeout(connect,Math.min(15000,1000*2**Math.min(retryCount++,4)));};
+ socket.onerror=()=>socket.close();
+}
+function send(type,extra={}){if(!state||!ws||ws.readyState!==1||busy)return;busy=true;err('');disableActions();ws.send(JSON.stringify({type,version:state.version,...extra}));}
+function disableActions(){['fold','call','raise','allin','amount','start','rebuy','leave','topup-confirm','topup-plus','topup-minus','topup-amount'].forEach(id=>$(id).disabled=true);document.querySelectorAll('[data-pot],[data-topup],.remove').forEach(b=>b.disabled=true);$('actions').classList.remove('your-turn');$('timer').classList.remove('urgent');$('turn-text').textContent=busy?'正在提交操作…':'等待连接恢复…';}
+function paintCards(container,values,high,key){
+ if(container.dataset.hand!==key){container.replaceChildren();container.dataset.hand=key;}
+ while(container.children.length>values.length)container.lastElementChild.remove();
+ values.forEach((c,i)=>{let el=container.children[i];if(!el){el=document.createElement('span');container.append(el);}const value=String(c);
+  if(el.dataset.value!==value){el.dataset.value=value;el.replaceChildren();if(c===null)el.textContent='♠';else{const r=c%13+2;el.append(document.createTextNode(({11:'J',12:'Q',13:'K',14:'A'})[r]||String(r)));const symbol=document.createElement('span');symbol.textContent=suit[Math.floor(c/13)];el.append(symbol);}}
+  el.className='card'+(c===null?' back':[1,2].includes(Math.floor(c/13))?' red':'')+(c!==null&&high.includes(c)?' highlight':'');
+  el.setAttribute('aria-label',c===null?'隐藏底牌':String(({11:'J',12:'Q',13:'K',14:'A'})[c%13+2]||c%13+2)+suit[Math.floor(c/13)]+(high.includes(c)?' 成牌':''));
+ });
+}
+function seatNode(i){
+ if(seatNodes.has(i))return seatNodes.get(i);
+ const el=(tag,cls,text='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;};
+ const box=el('div','seat'),empty=el('div','empty-content','空位');empty.append(el('small','','等待朋友加入'));
+ const body=el('div','seat-content'),head=el('div','seathead'),name=el('div','name'),label=el('span',''),badge=el('span','badge','庄'),chips=el('span','chips');name.append(label,badge);head.append(name,chips);
+ const sub=el('small',''),action=el('div','seat-action'),cards=el('div','cards'),bet=el('span','bet-marker'),remove=el('button','remove','移除座位');remove.onclick=()=>send('remove',{seat:i});
+ body.append(head,sub,action,cards,bet,remove);box.append(empty,body);box.dataset.seat=i;
+ const node={box,empty,body,label,badge,chips,sub,action,cards,bet,remove};seatNodes.set(i,node);return node;
+}
+function refreshTopup(){
+ const s=state,p=s?.players[s.me],t=s?.topup,ready=ws?.readyState===1&&!stop&&!busy,remaining=t?.remaining||0;
+ const input=$('topup-amount'),amount=Number(input.value),valid=Number.isSafeInteger(amount)&&amount>0&&amount%100===0&&amount<=remaining;
+ input.max=remaining;input.disabled=!ready||!t?.allowed;
+ $('topup-after').textContent=p&&valid?String(p.stack+amount):'—';$('topup-remaining').textContent=remaining;
+ $('topup-confirm').disabled=!ready||!t?.allowed||!valid;$('topup-confirm').textContent=valid?'确认补码 '+amount:'确认补码';
+ $('topup-minus').disabled=!ready||!t?.allowed||amount<=100;$('topup-plus').disabled=!ready||!t?.allowed||amount>=remaining;
+ document.querySelectorAll('[data-topup]').forEach(b=>b.disabled=!ready||!t?.allowed||Number(b.dataset.topup)>remaining);
+}
+function refreshBet(){
+ const p=betPreview(state,$('amount').value),l=state?.legal,ready=ws?.readyState===1&&!stop&&!busy;
+ $('raise').disabled=!ready||!p?.valid;
+ $('raise').textContent=p?.valid&&p.allIn?'确认全下':state?.legal?.canCheck?'确认下注':'确认加注';
+ $('bet-preview').classList.toggle('invalid',!!p&&!p.valid);
+ $('amount').setAttribute('aria-invalid',String(!!p&&!p.valid));
+ $('bet-preview').textContent=!p?(l?'当前可过牌、跟注或弃牌，以可用按钮为准。':'轮到你时可选择下注金额。'):
+   p.valid?'加注至 '+p.total+' · 本次投入 '+p.paid+' · 剩余 '+p.remaining:
+   p.min===p.max?'当前只可全下至 '+p.max:'请输入 '+p.min+'–'+p.max+' 的整数总额。';
+}
+function render(){if(!state)return;const s=state,me=s.players[s.me],between=['lobby','done'].includes(s.phase),host=me&&(s.host===me.id||!s.hostConnected),ready=ws?.readyState===1&&!stop;
+ document.body.classList.add('has-room');$('game').classList.toggle('in-hand',!between);
+ $('actions').classList.toggle('your-turn',ready&&!busy&&!!s.legal);
+ const train=s.mode==='training';$('copy').hidden=$('invite').hidden=train;$('fill-ai').parentElement.hidden=train;$('history-open').disabled=!between;
+ $('room-kind').textContent=train?'私有训练桌':'朋友房';$('subtitle').textContent=train?'正常打牌，结束后逐步复盘。':'同一张牌桌，和朋友一起玩。';$('felt').style.setProperty('--seat-columns',Math.ceil(s.players.length/2));
+ document.querySelector('h1').textContent=train?'训练桌 ♠':'朋友局 ♠';document.title=(ready&&s.legal?'轮到你了 · ':'')+(train?'单人训练':'朋友局')+' · Ricardo Poker';
+ $('hand-number').textContent=s.hand?'第 '+s.hand+' 手':'等待开局';$('street').textContent=STREETS[s.phase];$('pot').textContent=s.phase==='done'?0:s.pot;
+ const winning=s.result.flatMap(r=>r.cards),high=s.phase==='done'?winning:(s.made?.cards||[]);
+ paintCards($('board'),s.board,high,String(s.hand));$('made').textContent=s.phase==='done'?(winning.length?'金色标记：获胜最佳五张组合':''):(s.made?'你的成牌：'+s.made.name:'');
+ paintCards($('dock-board'),s.board,high,String(s.hand));paintCards($('dock-hole'),me?.hole||[],s.made?.cards||[],s.hand+':'+(me?.id||''));
+ $('dock-street').textContent=STREETS[s.phase];$('dock-pot').textContent=between?0:s.pot;$('dock-stack').textContent=me?.stack??'—';$('dock-call').textContent=s.legal?s.legal.toCall:'—';
+ const payouts=new Map();for(const r of s.result)payouts.set(r.seat,(payouts.get(r.seat)||0)+r.amount);
+ $('result').textContent=s.phase==='done'?[...payouts].map(([i,n])=>(s.players[i]?.name||'牌手')+' 获得 '+n).join(' · '):'';
+ const capacity=s.players.length,half=Math.ceil(capacity/2),anchor=Math.max(0,s.me);
+ const order=[...Array.from({length:capacity-half},(_,i)=>(anchor+half+i)%capacity),...Array.from({length:half},(_,i)=>(anchor+half-1-i)%capacity)];
+ $('occupancy').textContent=s.players.filter(p=>p&&!p.bot).length+' / '+capacity+' 位真人 · '+s.players.filter(p=>p?.bot).length+' 位 AI';
+ if(train)$('occupancy').textContent=capacity+' 人训练 · 仅你一位真人 · '+(capacity-1)+' 位 AI';
+ $('room-buyin').textContent='每人初始 '+(s.initialBuyIn||1000)+' · 盲注 10 / 20';
+ order.forEach((i,pos)=>{const p=s.players[i],node=seatNode(i),{box}=node,parent=$(pos<capacity-half?'seats-top':'seats-bottom'),position=pos<capacity-half?pos:pos-(capacity-half);
+  if(parent.children[position]!==box)parent.insertBefore(box,parent.children[position]||null);
+  box.className='seat'+(i===s.turn?' active':'')+(i===s.me?' mine':'')+(p?.folded?' folded':'')+(s.phase==='done'&&payouts.has(i)?' winner':'');
+  node.empty.hidden=!!p;node.body.hidden=!p;if(!p)return;
+  node.label.textContent=p.name+(i===s.me?'（你）':'');node.label.title=node.label.textContent;node.badge.hidden=i!==s.button;node.chips.textContent=p.stack;
+  node.sub.textContent=(p.bot?({balanced:'平衡 AI',loose:'松凶 AI',tight:'紧凶 AI'})[p.style]:(p.connected?'在线':'离线 · 保留座位'))+(p.id===s.host?' · 房主':'');node.label.title=node.label.textContent+' · '+node.sub.textContent;
+  node.action.textContent=p.action;node.cards.setAttribute('aria-label',p.name+'的底牌');
+  const ph=s.phase==='done'?s.result.filter(r=>r.seat===i).flatMap(r=>r.cards):i===s.me?high:[];paintCards(node.cards,p.hole,ph,s.hand+':'+p.id);
+  node.bet.textContent=!between&&p.bet?'● '+p.bet:'';node.bet.setAttribute('aria-label','本轮下注 '+(!between?p.bet:0));
+  node.remove.hidden=train||!(between&&host&&(p.bot||!p.connected)&&i!==s.me);node.remove.disabled=!ready||busy;
+ });
+ $('turn-text').textContent=between?(host?'朋友到齐后就可以开牌':'等待房主开牌'):s.turn===s.me?'轮到你了':s.turn>=0?'等待 '+s.players[s.turn].name+' 行动':'正在发牌…';
+ $('lobby-controls').hidden=!between;$('start').hidden=!host;$('start').textContent=s.phase==='done'?'开始下一手':'开始发牌';$('start').disabled=!ready||busy;
+ $('rebuy').hidden=!(between&&s.hand>0&&me&&!me.bot);$('rebuy').disabled=!ready||busy||!s.topup?.allowed;$('rebuy').textContent=s.topup?.remaining===0?'本轮补码额度已用完':'补码';$('leave').disabled=!between||!ready||busy;
+ if(!between||!s.hand)$('topup-panel').hidden=true;
+ if(Number($('topup-amount').value)>(s.topup?.remaining||0)&&s.topup?.remaining>=100)$('topup-amount').value=s.topup.remaining;
+ refreshTopup();
+ $('bet-controls').hidden=between;$('hint').textContent=between?'真人可在两手之间加入，房间满时会替换 AI 空位。':'请保持页面开启。刷新后自动重连；超时自动过牌或弃牌。';
+ if(train&&between){$('turn-text').textContent='准备好后，手动开始下一手';$('hint').textContent='本手结束后可查看下方逐步复盘。AI 破产会自动补入，真人请使用补码。';}
+ const l=s.legal,can=ready&&!busy&&!!l;['fold','call'].forEach(id=>$(id).disabled=!can);
+ $('call').textContent=l?(l.canCheck?'过牌':'跟注 '+l.toCall+(l.toCall===me.stack?'（全下）':'')):'过牌 / 跟注';$('raise').disabled=$('allin').disabled=!(can&&l.canRaise);$('amount').disabled=!(can&&l.canRaise);
+ $('allin').textContent='填入全下';
+ document.querySelectorAll('[data-pot]').forEach(b=>b.disabled=!(can&&l.canRaise));
+ const key=s.code+':'+s.hand+':'+s.phase+':'+s.turn+':'+s.deadline+':'+(l?.min||0);if(l&&key!==actionKey){$('amount').value=Math.min(l.min,l.max);actionKey=key;}if(l){$('amount').min=Math.min(l.min,l.max);$('amount').max=l.max;}else $('amount').value='';refreshBet();
+ const totals=new Map();for(const p of [...s.players.filter(Boolean),...s.records]){const r=totals.get(p.id);if(r){r.profit+=p.profit;r.hands+=p.hands;}else totals.set(p.id,{id:p.id,name:p.name,profit:p.profit,hands:p.hands});}
+ const rows=[...totals.values()].sort((a,b)=>b.profit-a.profit);$('ranking').replaceChildren(...rows.map(p=>{const tr=document.createElement('tr');[p.name+(p.id===me?.id?'（你）':''),p.hands,(p.profit>=0?'+':'')+p.profit].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2)td.className=p.profit>=0?'plus':'minus';tr.append(td);});return tr;}));
+ $('logs').replaceChildren(...s.log.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));timer();
+}
+function timer(){if(!state?.deadline){$('timer').textContent='';$('timer').classList.remove('urgent');return;}const n=Math.max(0,Math.ceil((state.deadline-Date.now()-offset)/1000));$('timer').textContent=n+' 秒';$('timer').classList.toggle('urgent',!!state.legal&&n<=5&&ws?.readyState===1&&!stop&&!busy);}
+$('create').onclick=()=>enter(true);$('join').onclick=()=>enter();$('room-input').oninput=()=>{$('room-input').value=$('room-input').value.toUpperCase();};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('invite').value);$('copy').textContent='已复制';setTimeout(()=>$('copy').textContent='复制邀请链接',2000);}catch{$('room-more').open=true;$('invite').select();err('请复制已选中的邀请链接');}};
+$('reconnect').onclick=()=>{stop=false;retryCount=0;connect();};$('leave').onclick=()=>send('leave');$('rebuy').onclick=()=>{$('topup-panel').hidden=false;$('topup-feedback').textContent='';refreshTopup();};$('start').onclick=()=>send('start',{fillAI:$('fill-ai').checked});
+$('topup-close').onclick=()=>{$('topup-panel').hidden=true;};$('topup-amount').oninput=refreshTopup;
+$('topup-minus').onclick=()=>{$('topup-amount').value=Math.max(100,(Number($('topup-amount').value)||100)-100);refreshTopup();};
+$('topup-plus').onclick=()=>{$('topup-amount').value=Math.min(state.topup.remaining,(Number($('topup-amount').value)||0)+100);refreshTopup();};
+document.querySelectorAll('[data-topup]').forEach(b=>b.onclick=()=>{$('topup-amount').value=b.dataset.topup;refreshTopup();});
+$('topup-confirm').onclick=()=>{refreshTopup();if($('topup-confirm').disabled)return;const amount=Number($('topup-amount').value);topupPending={amount,version:state.version,hand:state.hand,remaining:state.topup.remaining};$('topup-feedback').textContent='正在补码…';send('rebuy',{amount});};
+$('fold').onclick=()=>send('action',{action:'fold'});$('call').onclick=()=>send('action',{action:state.legal?.canCheck?'check':'call'});$('raise').onclick=()=>{const preview=betPreview(state,$('amount').value);if(!preview?.valid){refreshBet();return;}send('action',{action:'raise',amount:preview.total});};
+$('amount').oninput=refreshBet;
+$('allin').onclick=()=>{if(state?.legal?.canRaise){$('amount').value=state.legal.max;refreshBet();}};document.querySelectorAll('[data-pot]').forEach(b=>b.onclick=()=>{const total=potRaiseTotal(state,Number(b.dataset.pot));if(total!==null){$('amount').value=total;refreshBet();}});
+setInterval(timer,500);document.addEventListener('visibilitychange',()=>{motion.cancel();suppressMotion=true;$('game').classList.remove('motion-enabled');if(!document.hidden){render();if(session&&!stop&&(!ws||ws.readyState>1))connect();}});
+try{$('nickname').value=localStorage.getItem('poker-online-nickname')||'';localStorage.setItem('poker-storage-test','1');localStorage.removeItem('poker-storage-test');}catch{err('请允许浏览器保存网站数据，才能保留你的座位并支持重连');$('create').disabled=$('join').disabled=true;}
+const initial=location.pathname.match(/^\/room\/([A-Fa-f0-9]{12})$/);if(initial){const code=initial[1].toUpperCase();$('room-input').value=code;$('entry-title').textContent='朋友邀请你上桌';const saved=getSaved(code);if(saved){$('nickname').value=saved.name;enter(false,true);}}
+</script></body></html>
